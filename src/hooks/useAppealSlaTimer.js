@@ -1,12 +1,14 @@
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export default function useAppealSlaTimer(
   targetEpochMs,
   serverOffsetMs = 0
 ) {
-  const calculateRemaining = () =>
-    Math.max(0, targetEpochMs - (Date.now() + serverOffsetMs));
+  const calculateRemaining = useCallback(
+    () => Math.max(0, targetEpochMs - (Date.now() + serverOffsetMs)),
+    [targetEpochMs, serverOffsetMs]
+  );
 
   const [remainingMs, setRemainingMs] = useState(calculateRemaining);
 
@@ -14,19 +16,21 @@ export default function useAppealSlaTimer(
     let intervalId;
 
     const resyncTimerWithServer = () => {
-      const remaining = calculateRemaining();
-      setRemainingMs(remaining);
+      setRemainingMs(calculateRemaining());
     };
 
     const startTimer = () => {
       if (intervalId !== undefined) {
-        clearInterval(intervalId);
+        window.clearInterval(intervalId);
       }
 
       resyncTimerWithServer();
 
       if (document.visibilityState === "visible") {
-        intervalId = window.setInterval(resyncTimerWithServer, 250);
+        intervalId = window.setInterval(
+          resyncTimerWithServer,
+          250
+        );
       }
     };
 
@@ -34,7 +38,7 @@ export default function useAppealSlaTimer(
       if (document.visibilityState === "visible") {
         startTimer();
       } else if (intervalId !== undefined) {
-        clearInterval(intervalId);
+        window.clearInterval(intervalId);
         intervalId = undefined;
       }
     };
@@ -48,7 +52,7 @@ export default function useAppealSlaTimer(
 
     return () => {
       if (intervalId !== undefined) {
-        clearInterval(intervalId);
+        window.clearInterval(intervalId);
       }
 
       document.removeEventListener(
@@ -56,15 +60,13 @@ export default function useAppealSlaTimer(
         handleVisibilityChange
       );
     };
-  }, [targetEpochMs, serverOffsetMs]);
-
-  const totalSeconds = Math.ceil(remainingMs / 1000);
+  }, [calculateRemaining]);
 
   return {
     remainingMs,
-    hours: Math.floor(totalSeconds / 3600),
-    minutes: Math.floor((totalSeconds % 3600) / 60),
-    seconds: totalSeconds % 60,
+    hours: Math.floor(Math.ceil(remainingMs / 1000) / 3600),
+    minutes: Math.floor((Math.ceil(remainingMs / 1000) % 3600) / 60),
+    seconds: Math.ceil(remainingMs / 1000) % 60,
     isExpired: remainingMs <= 0,
   };
 }

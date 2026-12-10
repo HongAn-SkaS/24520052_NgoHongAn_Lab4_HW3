@@ -1,13 +1,22 @@
 
 export function computeMatrix(dossierData) {
-  if (!dossierData) return null;
+  if (!dossierData?.incident) return null;
 
-  const { evidenceScore, impactScore, penaltyScore } =
-    dossierData.incident;
+  const {
+    evidenceScore,
+    impactScore,
+    penaltyScore,
+  } = dossierData.incident;
 
-  const proportionalityScore = Math.round(
-    ((evidenceScore + impactScore) / 2) / Math.max(penaltyScore, 1) * 100
-  );
+  const averageSupportScore = (evidenceScore + impactScore) / 2;
+
+  const proportionalityScore =
+    penaltyScore <= 0
+      ? 100
+      : Math.min(
+          100,
+          Math.round((averageSupportScore / penaltyScore) * 100)
+        );
 
   return {
     evidenceScore,

@@ -1,14 +1,12 @@
 
 import {
-  createContext,
   useCallback,
-  useContext,
   useMemo,
   useState,
 } from "react";
-import { validateAppeal } from "../utils/validateAppeal";
 
-const AppealContext = createContext(null);
+import { AppealContext } from "./AppealContext";
+import { validateAppeal } from "../utils/validateAppeal";
 
 const initialValues = {
   reason: "",
@@ -35,11 +33,7 @@ export function AppealProvider({ children }) {
   const submitAppeal = useCallback(() => {
     setSubmitted(true);
 
-    if (Object.keys(validateAppeal(values)).length > 0) {
-      return false;
-    }
-
-    return true;
+    return Object.keys(validateAppeal(values)).length === 0;
   }, [values]);
 
   const contextValue = useMemo(
@@ -58,14 +52,4 @@ export function AppealProvider({ children }) {
       {children}
     </AppealContext.Provider>
   );
-}
-
-export function useAppeal() {
-  const context = useContext(AppealContext);
-
-  if (!context) {
-    throw new Error("useAppeal must be used inside AppealProvider.");
-  }
-
-  return context;
 }

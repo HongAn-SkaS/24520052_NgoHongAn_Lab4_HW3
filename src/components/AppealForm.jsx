@@ -1,6 +1,6 @@
 
 import { useId } from "react";
-import { useAppeal } from "../context/AppealContext";
+import { useAppeal } from "../context/useAppeal";
 
 export default function AppealForm() {
   const id = useId();

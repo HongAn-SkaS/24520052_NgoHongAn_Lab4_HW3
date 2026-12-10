@@ -1,7 +1,7 @@
 
 import { NavLink, Route, Routes, Navigate } from "react-router-dom";
 import DossierView from "./DossierView";
-import { AppealProvider } from "../context/AppealContext";
+import { AppealProvider } from "../context/AppealContext.jsx";
 
 export default function FairPlayAppealPortal() {
   return (

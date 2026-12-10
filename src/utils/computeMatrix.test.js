@@ -29,5 +29,6 @@ test("handles zero penalty without division by zero", () => {
     },
   });
 
-  assert.equal(result.proportionalityScore, 10000);
+  assert.equal(result.proportionalityScore, 100);
+  assert.equal(result.assessment, "PROPORTIONAL");
 });
