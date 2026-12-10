@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { getDossierById } from "../data/dossierData";
 import { computeMatrix } from "../utils/computeMatrix";
 import AppealForm from "../components/AppealForm";
+import SlaCountdown from "../components/SlaCountdown";
 
 export default function DossierView({ user }) {
   const dossierData = getDossierById(user);
@@ -39,6 +40,14 @@ export default function DossierView({ user }) {
           <dd>{dossierData.incident.description}</dd>
         </dl>
       </article>
+      <article aria-labelledby="sla-section-title">
+  <h3 id="sla-section-title">Service Level Agreement</h3>
+
+  <SlaCountdown
+    targetEpochMs={dossierData.slaTargetEpochMs}
+    serverOffsetMs={0}
+  />
+</article>
 
       <article aria-labelledby="matrix-title">
         <h3 id="matrix-title">Disproportionality Derived Matrix</h3>
