@@ -2,6 +2,7 @@
 import { useMemo } from "react";
 import { getDossierById } from "../data/dossierData";
 import { computeMatrix } from "../utils/computeMatrix";
+import AppealForm from "../components/AppealForm";
 
 export default function DossierView({ user }) {
   const dossierData = getDossierById(user);
@@ -61,6 +62,10 @@ export default function DossierView({ user }) {
           <dd>{matrix.assessment}</dd>
         </dl>
       </article>
+      <article aria-labelledby="appeal-title">
+  <h3 id="appeal-title">Appeal Submission</h3>
+  <AppealForm />
+</article>
     </section>
   );
 }

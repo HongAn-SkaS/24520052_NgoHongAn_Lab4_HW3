@@ -1,6 +1,7 @@
 
 import { NavLink, Route, Routes, Navigate } from "react-router-dom";
 import DossierView from "./DossierView";
+import { AppealProvider } from "../context/AppealContext";
 
 export default function FairPlayAppealPortal() {
   return (
@@ -19,13 +20,22 @@ export default function FairPlayAppealPortal() {
 
       <Routes>
         <Route
-          path="/dossier/himass"
-          element={<DossierView user="Himass" />}
-        />
-        <Route
-          path="/dossier/tanvuu"
-          element={<DossierView user="TanVuu" />}
-        />
+  path="/dossier/himass"
+  element={
+    <AppealProvider>
+      <DossierView user="Himass" />
+    </AppealProvider>
+  }
+/>
+
+<Route
+  path="/dossier/tanvuu"
+  element={
+    <AppealProvider>
+      <DossierView user="TanVuu" />
+    </AppealProvider>
+  }
+/>
         <Route
           path="*"
           element={<Navigate to="/dossier/himass" replace />}
